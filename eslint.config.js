@@ -1,10 +1,12 @@
 import pluginJs from '@eslint/js';
 import eslintConfigPrettier from 'eslint-config-prettier';
+import pluginSecurity from 'eslint-plugin-security';
 import globals from 'globals';
 
 export default [
-  pluginJs.configs.recommended,
   eslintConfigPrettier,
+  pluginJs.configs.recommended,
+  pluginSecurity.configs.recommended,
   {
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
     rules: {
